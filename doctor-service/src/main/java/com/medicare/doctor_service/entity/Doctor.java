@@ -1,9 +1,12 @@
+
 package com.medicare.doctor_service.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Doctor {
@@ -12,9 +15,19 @@ public class Doctor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Doctor name is required")
+    @Size(max = 100, message = "Doctor name cannot exceed 100 characters")
     private String name;
+
+    @NotBlank(message = "Specialization is required")
+    @Size(max = 100, message = "Specialization cannot exceed 100 characters")
     private String specialization;
+
+    @NotBlank(message = "Hospital name is required")
+    @Size(max = 150, message = "Hospital name cannot exceed 150 characters")
     private String hospital;
+
+    @NotBlank(message = "Available time is required")
     private String availableTime;
 
     public Doctor() {

@@ -1,9 +1,11 @@
 package com.medicare.auth_service.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.medicare.auth_service.service.JwtService;
 
@@ -25,6 +27,6 @@ public class AuthController {
             return jwtService.generateToken(username);
         }
 
-        throw new RuntimeException("Invalid username or password");
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
     }
 }

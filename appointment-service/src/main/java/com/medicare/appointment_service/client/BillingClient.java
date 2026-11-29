@@ -1,5 +1,6 @@
 package com.medicare.appointment_service.client;
 
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -8,8 +9,10 @@ public class BillingClient {
 
     private final RestClient restClient;
 
-    public BillingClient() {
-        this.restClient = RestClient.create("http://localhost:8083");
+    public BillingClient(@LoadBalanced RestClient.Builder restClientBuilder) {
+        this.restClient = restClientBuilder
+                .baseUrl("http://BILLING-SERVICE")
+                .build();
     }
 
     public void createBill(Long appointmentId, String patientName, Double amount) {

@@ -1,9 +1,14 @@
+
 package com.medicare.appointment_service.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Appointment {
@@ -12,18 +17,28 @@ public class Appointment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Patient name is required")
+    @Size(max = 100, message = "Patient name cannot exceed 100 characters")
     private String patientName;
+
+    @NotNull(message = "Doctor ID is required")
+    @Positive(message = "Doctor ID must be positive")
     private Long doctorId;
+
+    @NotBlank(message = "Appointment date is required")
     private String appointmentDate;
+
+    @NotBlank(message = "Appointment time is required")
     private String appointmentTime;
+
     private String status;
 
     public Appointment() {
     }
 
     public Appointment(Long id, String patientName, Long doctorId,
-                        String appointmentDate, String appointmentTime,
-                        String status) {
+                       String appointmentDate, String appointmentTime,
+                       String status) {
         this.id = id;
         this.patientName = patientName;
         this.doctorId = doctorId;
